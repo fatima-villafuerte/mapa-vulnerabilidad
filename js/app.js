@@ -95,7 +95,7 @@ function getColorUsoSuelo(str) {
 }
 
 // ── Mapa ─────────────────────────────────────────────────────────────────────
-const map = L.map('map', { center: [20.8, -89.0], zoom: 8, zoomControl: true });
+const map = L.map('map', { center: [20.8, -89.0], zoom: 8, zoomControl: true, tap: false });
 
 L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
   attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>',
@@ -103,7 +103,7 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png'
 }).addTo(map);
 
 L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png', {
-  subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane',
+  subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane', interactive: false
 }).addTo(map);
 
 // ── Estado global ─────────────────────────────────────────────────────────────
@@ -347,10 +347,8 @@ fetch('data/hexgrid_yucatan.geojson')
             const m = getPrimaryColorMode();
             e.target.setStyle(getFeatureStyle(e.target.feature, m));
           },
-          mousedown() {
-            showInfo(feature.properties);
-          },
-          click() {
+          click(e) {
+            console.log("Clic detectado en capa individual:", feature.properties);
             showInfo(feature.properties);
           },
         });
@@ -359,6 +357,7 @@ fetch('data/hexgrid_yucatan.geojson')
 
     // Fallback: también escuchar click al nivel del grupo
     hexLayer.on('click', e => {
+      console.log("Clic detectado en grupo general:", e.layer?.feature?.properties);
       if (e.layer && e.layer.feature) showInfo(e.layer.feature.properties);
     });
 
@@ -378,6 +377,7 @@ fetch('data/yucatan_limite.geojson')
     if (!gj) return;
     L.geoJSON(gj, {
       style: { fillColor:'transparent', color:'#58a6ff', weight:2, dashArray:'6 4', fillOpacity:0 },
+      interactive: false, // <-- IMPORTANTE: no bloquear clics del panal
     }).addTo(map);
   })
   .catch(() => {});
