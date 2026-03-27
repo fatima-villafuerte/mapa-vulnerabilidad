@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa Interactivo — Yucatán</title>
+  <meta name="description" content="Mapa interactivo de capas geoespaciales de Yucatán: cuencas hidrológicas, acuíferos, edafología, uso de suelo y mallado hexagonal." />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ── Sidebar ──────────────────────────────────────────────── -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🗺️</span>
+        <div>
+          <h1>Yucatán</h1>
+          <p>Mapa Interactivo</p>
+        </div>
+      </div>
+      <button id="sidebar-toggle" aria-label="Colapsar panel">‹</button>
+    </div>
+
+    <nav class="layer-list" id="layer-list">
+      <h2 class="section-title">Capas</h2>
+    </nav>
+
+    <div class="hex-control">
+      <h2 class="section-title">Mallado Hexagonal</h2>
+      <label class="switch-row" for="hex-toggle">
+        <span>Mostrar hexágonos</span>
+        <label class="switch">
+          <input type="checkbox" id="hex-toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </label>
+      <div class="hex-size-row">
+        <span>Tamaño celda</span>
+        <select id="hex-size">
+          <option value="20">~20 km</option>
+          <option value="40" selected>~40 km</option>
+          <option value="60">~60 km</option>
+        </select>
+      </div>
+    </div>
+
+    <footer class="sidebar-footer">
+      <p>Tesis · Fátima · 2026</p>
+    </footer>
+  </aside>
+
+  <!-- ── Map ─────────────────────────────────────────────────── -->
+  <main id="map-container">
+    <div id="map"></div>
+
+    <div id="loading">
+      <div class="spinner"></div>
+      <p>Cargando capas…</p>
+    </div>
+
+    <div id="info-panel" class="info-panel hidden">
+      <button id="info-close">×</button>
+      <h3 id="info-title">—</h3>
+      <div id="info-body"></div>
+    </div>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Turf.js for hexgrid -->
+  <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

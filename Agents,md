@@ -1,0 +1,13 @@
+# Mapa interactivo 
+
+El requerimiento principal es crear un mapa interactivo con las capas que tenemops de datos, tomando en cuenta el codigo generar_mapa.py
+
+## Requerimientos
+
+- Será un frontend web con VanillaJS, HTML y CSS que pueda ser desplegado en github pages
+- Las capas del mapa serán estaticas y de colores segun el tipo al que pertenezcan
+- Se hara un mallado de geometria hexagonal para sectorizar todo el mapa
+- Se tomará como referencia el codigo generar_mapa.py para la creacion del mapa
+- Debemos de cortar todas las capas para que solo este un archivo de yucatan ya que ahora lo tenemos en toda la republica y el codigo de python genera basicamente una y otra vez todo el mapa y eso no es tan viable
+
+Necesito recomendaciones de arquitectura para que solo se tenga el mapa con el mallado y se pueda ver en github pages
