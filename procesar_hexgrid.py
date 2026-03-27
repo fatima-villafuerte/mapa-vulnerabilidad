@@ -178,19 +178,19 @@ def join_layer(hexgrid_in, geojson_path, prefix, cols=None):
 print("\nUniendo capas al hexgrid...")
 
 hexgrid = join_layer(hexgrid, "data/cuencas_hidrologicas.geojson",
-                     prefix="cuencas")
+                     prefix="cuencas", cols=["CUENCA"])
 
 hexgrid = join_layer(hexgrid, "data/disponibilidad_acuifero.geojson",
-                     prefix="acuifero")
+                     prefix="acuifero", cols=["NOM_ACUI"])
 
 hexgrid = join_layer(hexgrid, "data/edafologia.geojson",
                      prefix="edafologia", cols=["SUE1", "DESCRIPCIO"])
 
 hexgrid = join_layer(hexgrid, "data/ugas_poety.geojson",
-                     prefix="ugas")
+                     prefix="ugas", cols=["Nombre_uga", "Politica", "clave_uga"])
 
 hexgrid = join_layer(hexgrid, "data/uso_suelo_vegetacion.geojson",
-                     prefix="uso_suelo")
+                     prefix="uso_suelo", cols=["DESCRIPCIO"])
 
 # ── 5. Exportar ───────────────────────────────────────────────────────────────
 out_path = os.path.join(OUTPUT_DIR, "hexgrid_yucatan.geojson")
