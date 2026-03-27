@@ -4,18 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mapa Interactivo — Yucatán</title>
-  <meta name="description" content="Mapa interactivo de capas geoespaciales de Yucatán: cuencas hidrológicas, acuíferos, edafología, uso de suelo y mallado hexagonal." />
-
-  <!-- Leaflet CSS -->
+  <meta name="description" content="Mapa interactivo hexagonal de Yucatán: cuencas hidrológicas, acuíferos, edafología, uso de suelo y vegetación." />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+
   <!-- ── Sidebar ──────────────────────────────────────────────── -->
   <aside id="sidebar">
     <div class="sidebar-header">
@@ -23,33 +20,21 @@
         <span class="logo-icon">🗺️</span>
         <div>
           <h1>Yucatán</h1>
-          <p>Mapa Interactivo</p>
+          <p>Mapa Hexagonal</p>
         </div>
       </div>
       <button id="sidebar-toggle" aria-label="Colapsar panel">‹</button>
     </div>
 
+    <!-- Capas (modo de color) -->
     <nav class="layer-list" id="layer-list">
       <h2 class="section-title">Capas</h2>
     </nav>
 
-    <div class="hex-control">
-      <h2 class="section-title">Mallado Hexagonal</h2>
-      <label class="switch-row" for="hex-toggle">
-        <span>Mostrar hexágonos</span>
-        <label class="switch">
-          <input type="checkbox" id="hex-toggle" checked />
-          <span class="slider"></span>
-        </label>
-      </label>
-      <div class="hex-size-row">
-        <span>Tamaño celda</span>
-        <select id="hex-size">
-          <option value="20">~20 km</option>
-          <option value="40" selected>~40 km</option>
-          <option value="60">~60 km</option>
-        </select>
-      </div>
+    <!-- Leyenda dinámica -->
+    <div class="legend-panel" id="legend-panel">
+      <h2 class="section-title">Leyenda</h2>
+      <div id="legend-body" class="legend-body"></div>
     </div>
 
     <footer class="sidebar-footer">
@@ -57,13 +42,13 @@
     </footer>
   </aside>
 
-  <!-- ── Map ─────────────────────────────────────────────────── -->
+  <!-- ── Mapa ─────────────────────────────────────────────────── -->
   <main id="map-container">
     <div id="map"></div>
 
     <div id="loading">
       <div class="spinner"></div>
-      <p>Cargando capas…</p>
+      <p>Cargando hexágonos…</p>
     </div>
 
     <div id="info-panel" class="info-panel hidden">
@@ -73,10 +58,7 @@
     </div>
   </main>
 
-  <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <!-- Turf.js for hexgrid -->
-  <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

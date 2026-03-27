@@ -23,8 +23,9 @@ from shapely.geometry import Polygon
 OUTPUT_DIR = "data"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# Radio del hexágono en grados ≈ 0.15° lon ≈ ~15 km en Yucatán
-HEX_RADIUS_DEG = 0.15
+# Radio del hexágono en grados ≈ 0.05° lon ≈ ~5 km en Yucatán
+# Un radio menor (0.05) crea un panal mucho más denso y detallado.
+HEX_RADIUS_DEG = 0.05
 
 
 # ── 1. Límite de Yucatán ─────────────────────────────────────────────────────
@@ -50,8 +51,9 @@ print(f"  -> ✓ Límite listo. Bbox: {yuc_union.bounds}")
 
 # ── 2. Generar hexágonos (flat-top) ──────────────────────────────────────────
 def hex_polygon(cx, cy, r):
-    """Hexágono flat-top centrado en (cx, cy) con radio r."""
-    angles = np.linspace(0, 2 * np.pi, 7)[:-1] + np.pi / 6   # +30° = flat-top
+    """Hexágono flat-top centrado en (cx, cy) con radio r (distancia al vértice)."""
+    # 0, 60, 120, 180, 240, 300 grados
+    angles = np.linspace(0, 2 * np.pi, 7)[:-1]
     xs = cx + r * np.cos(angles)
     ys = cy + r * np.sin(angles)
     return Polygon(zip(xs, ys))
@@ -88,12 +90,12 @@ hexgrid = gpd.GeoDataFrame(geometry=hexagons, crs="EPSG:4326")
 hexgrid['hex_id'] = range(len(hexgrid))
 print(f"  -> {len(hexgrid)} hexágonos antes de recortar.")
 
-# Recortar a la forma de Yucatán
+# Recortar a la forma de Yucatán (manteniendo los hexágonos enteros)
 hexgrid = hexgrid[hexgrid.intersects(yuc_union)].copy()
-hexgrid['geometry'] = hexgrid.intersection(yuc_union)
-hexgrid = hexgrid[~hexgrid.geometry.is_empty].reset_index(drop=True)
+# hexgrid['geometry'] = hexgrid.intersection(yuc_union) <- ELIMINADO para mantener panal perfecto
+hexgrid = hexgrid.reset_index(drop=True)
 hexgrid['hex_id'] = range(len(hexgrid))
-print(f"  -> ✓ {len(hexgrid)} hexágonos tras recortar a Yucatán.")
+print(f"  -> ✓ {len(hexgrid)} hexágonos tocan Yucatán (forma intacta).")
 
 
 # ── 3. Helper: join espacial + primera coincidencia ──────────────────────────
@@ -149,8 +151,8 @@ def join_layer(hexgrid_in, geojson_path, prefix, cols=None):
     # Si el centroide no cae dentro de ningún polígono, probar intersects
     missing = joined[joined[cols_exist[0]].isna()]['hex_id'].tolist()
     if missing:
-        missing_centroids = hex_centroids[hex_centroids['hex_id'].isin(missing)]
-        joined2 = gpd.sjoin(missing_centroids, layer_slim, how='left', predicate='intersects')
+        missing_hexes = hexgrid_in[hexgrid_in['hex_id'].isin(missing)][['hex_id', 'geometry']]
+        joined2 = gpd.sjoin(missing_hexes, layer_slim, how='left', predicate='intersects')
         joined2 = joined2[~joined2['hex_id'].duplicated(keep='first')]
         for c in cols_exist:
             joined.loc[joined['hex_id'].isin(missing), c] = joined2.set_index('hex_id')[c].reindex(
